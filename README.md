@@ -65,6 +65,20 @@ Restart the language server, then hover over a function call. For an optional ke
 
 To revert, remove the binary override and the optional keybinding, then restart the language server.
 
+## VS Code
+
+Install the official [Go extension](https://marketplace.visualstudio.com/items?itemName=golang.Go). In the Command Palette, run **Preferences: Open User Settings (JSON)** and merge in the following, replacing the path with the absolute path to the wrapper:
+
+```json
+{
+  "go.alternateTools": {
+    "gopls": "/absolute/path/to/gopls-hover"
+  }
+}
+```
+
+Run **Go: Restart Language Server** from the Command Palette, then hover over a function call in a `.go` file to see its implementation. Use **Go: Locate Configured Go Tools** to check which executable the extension is using. To revert, remove only the `gopls` entry from `go.alternateTools` and restart the language server.
+
 ## Other editors
 
 The wrapper uses the Language Server Protocol over standard input/output. If your client lets you set the `gopls` command, point it at the wrapper instead and keep the Go language server settings. For example, in Neovim 0.11+ with an existing `gopls` configuration, set the command before enabling it:
