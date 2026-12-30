@@ -2,13 +2,9 @@
 
 See a Go function or method body in your editor's hover popup without jumping to another file. This is a local, dependency-free Go wrapper around an **unmodified** `gopls`, not a Zed extension.
 
-For example, hover over `double` in `total := double(21)`. Instead of seeing just `func double(n int) int`, you get the implementation alongside its documentation:
+![Hovering over slugify in main.go shows its Go implementation from slug.go and its doc comment without switching tabs.](docs/demo.gif)
 
-```go
-func double(n int) int {
-    return n * 2
-}
-```
+*Illustration based on a real hover response from `gopls-hover`.*
 
 ## Install
 
